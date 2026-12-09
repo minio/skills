@@ -33,6 +33,15 @@ Other flags: `--no-recursive` (only keys directly under `--prefix`),
 `--max-file-size <bytes>` (skip larger objects), `--max-total-bytes <bytes>`
 (bound the response for your context window).
 
+The server sets limits, and `aimem search` refuses a value above them before
+sending anything:
+
+- `-A`, `-B`, `-C`: at most 100 lines each.
+- `--max-file-size`: at most 8 MiB (8388608). `0` means the server default, 2 MiB.
+- `--max-total-bytes`: at most 32 MiB (33554432). `0` means the server default,
+  4 MiB. It counts context lines and a small fixed cost per match and per line,
+  not only the matched text, and can cut one object's matches short.
+
 `--ext` takes the extension with or without the leading dot — `md` and `.md`
 are equivalent.
 
@@ -58,7 +67,7 @@ Notes:
   `.cortex/`, `.secrets/`, and `.mem/` prefixes and the Tables state files
   (`.warehouse/`, `.namespaces/`, `.maintenance/`, and table data).
 - `(truncated)`, or a non-zero `errors` count, means the result set is partial —
-  narrow with `--prefix` / `--ext`, or raise `--max-total-bytes`.
+  narrow with `--prefix` / `--ext`, or raise `--max-total-bytes` (up to 32 MiB).
 - If your filters exclude every candidate, the summary is followed by
   `note: … excluded every object; nothing was searched`. That is a filter
   problem (a mistyped `--ext`, too small a `--max-file-size`), not an absence
