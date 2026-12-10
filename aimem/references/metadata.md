@@ -48,8 +48,8 @@ object's native S3 user metadata (`x-amz-meta-*`) and tags at the last
 lookup/listing. The filesystem does not reject a
 `setfattr -n user.s3.meta.foo -v bar path` — but it does **not** update
 the object's native S3 user metadata or create an S3 tag either. The
-value is instead stored under aimem's own private, base64-encoded
-`xattr-` header and uploaded under that key on next close/sync. The
+value is instead stored under aimem's own private, hex-encoded
+`xattrhex-` header and uploaded under that key on next close/sync. The
 `user.s3.meta.*`/`user.s3.tags.*` reflection keeps coming from the
 native headers, so your value never appears back under the name you set
 it. The write itself did persist — just not where you'd look for it.
